@@ -17,9 +17,9 @@ console.log(courses);
 
   return (
     <main className="min-h-screen bg-zinc-950 text-white">
-      <div className="grid lg:grid-cols-[220px_1fr]">
+      <div className="flex flex-col lg:grid lg:grid-cols-[220px_1fr]">
       <Sidebar/>
-<section className="p-6 space-y-6">
+<section className="min-w-0 p-6 space-y-6">
   <HeroTile/>
 <div className="grid gap-4 md:grid-cols-2">
       {courses.map((course,index) => (
