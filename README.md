@@ -1,36 +1,125 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Learning Dashboard
 
-## Getting Started
+A responsive learning dashboard built with Next.js, TypeScript, Tailwind CSS, Supabase, and Framer Motion. The application displays course progress, learning statistics, and activity insights through a modern dashboard interface.
 
-First, run the development server:
+## Features
+
+* Responsive dashboard layout
+* Server-side data fetching with Next.js Server Components
+* Supabase database integration
+* Dynamic course cards with icon rendering
+* Animated progress bars using Framer Motion
+* Staggered card entrance animations
+* Hover interactions and smooth transitions
+* Loading skeleton for improved user experience
+* Semantic HTML structure for accessibility
+* Mobile, tablet, and desktop responsive design
+
+## Tech Stack
+
+* Next.js 15
+* TypeScript
+* Tailwind CSS
+* Supabase
+* Framer Motion
+* Lucide React
+
+## Project Structure
+
+```text
+app/
+├── page.tsx
+├── loading.tsx
+
+components/
+├── Sidebar.tsx
+├── HeroTile.tsx
+├── CourseCard.tsx
+├── ActivityTile.tsx
+
+lib/
+├── supabase.ts
+
+types/
+├── course.ts
+```
+
+## Database Schema
+
+### courses
+
+| Column     | Type      |
+| ---------- | --------- |
+| id         | uuid      |
+| title      | text      |
+| progress   | integer   |
+| icon_name  | text      |
+| created_at | timestamp |
+
+## Design Decisions
+
+### Server Components
+
+The main dashboard page uses a Server Component to fetch course data directly from Supabase. This reduces client-side work and improves performance.
+
+### Semantic HTML
+
+Semantic tags such as `main`, `nav`, `section`, and `article` were used instead of generic div elements to improve accessibility and maintainability.
+
+### Framer Motion
+
+Framer Motion was used to implement:
+
+* Hover scaling effects
+* Staggered card entrance animations
+* Animated progress bars
+
+### Loading State
+
+A dedicated `loading.tsx` skeleton screen was implemented to provide visual feedback while data is being fetched.
+
+## Challenges Faced
+
+* Configuring Supabase Row Level Security (RLS)
+* Mapping dynamic icons from database values
+* Combining Server Components with Client Components for animations
+* Creating responsive layouts across different screen sizes
+
+## Local Setup
+
+1. Clone the repository
+
+```bash
+git clone <repository-url>
+```
+
+2. Install dependencies
+
+```bash
+npm install
+```
+
+3. Create a `.env.local` file
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_key
+```
+
+4. Start development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deployment
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The application is deployed on Vercel.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Future Improvements
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+* User authentication
+* Real analytics integration
+* Course filtering and search
+* Dark/light theme toggle
+* Real activity tracking
